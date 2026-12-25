@@ -25,6 +25,8 @@ import (
 
 	"github.com/containerd/containerd/v2/pkg/cap"
 	"github.com/containerd/containerd/v2/pkg/kernelversion"
+	cniLib "github.com/containernetworking/cni/libcni"
+
 	"github.com/containerd/go-cni"
 	"github.com/containerd/log"
 )
@@ -69,6 +71,10 @@ func (c *criService) initPlatform() (err error) {
 
 	if c.config.UseInternalLoopback {
 		networkAttachCount = 1
+	}
+
+	if c.config.NetworkPluginCacheDir != "" {
+		cniLib.CacheDir = c.config.NetworkPluginCacheDir
 	}
 
 	c.netPlugin = make(map[string]cni.CNI)

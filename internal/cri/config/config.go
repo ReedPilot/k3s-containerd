@@ -163,6 +163,9 @@ type CniConfig struct {
 	NetworkPluginBinDirs []string `toml:"bin_dirs" json:"binDirs"`
 	// NetworkPluginConfDir is the directory in which the admin places a CNI conf.
 	NetworkPluginConfDir string `toml:"conf_dir" json:"confDir"`
+	// NetworkPluginCacheDir is the libcni cache directory.
+	// Empty keeps the upstream default /var/lib/cni.
+	NetworkPluginCacheDir string `toml:"cache_dir" json:"cacheDir"`
 	// NetworkPluginMaxConfNum is the max number of plugin config files that will
 	// be loaded from the cni config directory by go-cni. Set the value to 0 to
 	// load all config files (no arbitrary limit). The legacy default value is 1.
